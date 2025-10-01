@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: Custom Org template
+# --
+#+title: ${1:`
+(let* ((filename (file-name-base buffer-file-name))
+       (title (string-join
+               (mapcar #'capitalize
+                       (split-string
+                        (let (case-fold-search)
+                          (replace-regexp-in-string
+                           "\\([[:lower:]]\\)\\([[:upper:]]\\)" "\\1 \\2"
+                           (replace-regexp-in-string "\\([[:upper:]]\\)\\([[:upper:]][0-9[:lower:]]\\)"
+                                                     "\\1 \\2" filename)))
+                        "[^[:word:]0-9]+")) " ")))
+  title)
+`}
+#+author: Zhenyu
+
+* $1
+
+$0
